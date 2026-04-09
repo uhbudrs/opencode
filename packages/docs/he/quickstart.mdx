@@ -1,0 +1,80 @@
+---
+title: "התחלה מהירה"
+description: "התחילו לבנות תיעוד מדהים תוך דקות"
+---
+
+## להתחיל בשלושה שלבים
+
+העלו את אתר התיעוד שלכם מקומית וצרו את ההתאמה האישית הראשונה.
+
+### שלב 1: הגדרת סביבת העבודה המקומית
+
+<AccordionGroup>
+  <Accordion icon="copy" title="שיבוט התיעוד שלכם מקומית">
+    במהלך תהליך ההצטרפות יצרתם ריפו של GitHub עם תוכן התיעוד שלכם, אם עדיין לא היה לכם כזה.
+    ניתן למצוא קישור לריפו זה ב-[לוח הבקרה](https://dashboard.mintlify.com). כדי לשבט את הריפו
+    מקומית כדי שתוכלו לבצע ולצפות בשינויים בתיעוד, עקבו אחרי המדריך [Cloning a
+    repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)
+    בתיעוד של GitHub.
+  </Accordion>
+  <Accordion icon="rectangle-terminal" title="הפעלת שרת התצוגה המקדימה">
+    1. התקינו את ה-Mintlify CLI: `npm i -g mint` 2. נווטו אל תיקיית התיעוד שלכם והריצו: `mint dev` 3. פתחו
+    את `http://localhost:3000` כדי לראות את התיעוד שלכם חי!
+    <Tip>התצוגה המקדימה מתעדכנת אוטומטית כשאתם עורכים קבצים.</Tip>
+  </Accordion>
+</AccordionGroup>
+
+### שלב 2: פריסת השינויים
+
+<AccordionGroup>
+  <Accordion icon="github" title="התקנת יישום ה-GitHub שלנו">
+    התקינו את יישום Mintlify ל-GitHub מ-[לוח הבקרה](https://dashboard.mintlify.com/settings/organization/github-app) שלכם.
+
+    יישום ה-GitHub שלנו פורס אוטומטית את השינויים שלכם לאתר התיעוד, כך שאינכם צריכים לנהל פריסות בעצמכם.
+</Accordion>
+<Accordion icon="palette" title="עדכון שם האתר והצבעים">
+    לשינוי הראשון, בואו נעדכן את השם והצבעים של אתר התיעוד שלכם.
+
+    1. פתחו את `docs.json` בעורך שלכם.
+    2. שנו את השדה `"name"` לשם הפרויקט שלכם.
+    3. עדכנו את `"colors"` כך שיתאימו למותג שלכם.
+    4. שמרו וראו את השינויים מיידית ב-`http://localhost:3000`.
+
+    <Tip>נסו לשנות את הצבע הראשי כדי לראות הבדל מיידי!</Tip>
+
+  </Accordion>
+</AccordionGroup>
+
+### שלב 3: עולים לאוויר
+
+<Accordion icon="rocket" title="פרסום התיעוד שלכם">
+  1. Commit ו-push לשינויים שלכם. 2. התיעוד שלכם יתעדכן ויהיה חי תוך רגעים!
+</Accordion>
+
+## השלבים הבאים
+
+עכשיו שיש לכם תיעוד שעובד, גלו את התכונות העיקריות האלה:
+
+<CardGroup cols={2}>
+
+<Card title="כתיבת תוכן" icon="pen-to-square" href="/essentials/markdown">
+  למדו את התחביר של MDX והתחילו לכתוב את התיעוד שלכם.
+</Card>
+
+<Card title="התאמת סגנון" icon="palette" href="/essentials/settings">
+  גרמו לתיעוד שלכם להתאים למותג שלכם באופן מושלם.
+</Card>
+
+<Card title="הוספת דוגמאות קוד" icon="square-code" href="/essentials/code">
+  כללו בלוקי קוד עם הדגשת תחביר.
+</Card>
+
+<Card title="תיעוד API" icon="code" href="/api-reference/introduction">
+  יצירה אוטומטית של תיעוד API ממפרטי OpenAPI.
+</Card>
+
+</CardGroup>
+
+<Note>
+  **זקוקים לעזרה?** עיינו ב-[תיעוד המלא שלנו](https://mintlify.com/docs) או הצטרפו ל-[קהילה](https://mintlify.com/community).
+</Note>

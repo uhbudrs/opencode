@@ -131,7 +131,7 @@ export default function () {
           <div class="min-h-screen w-full bg-background-base text-text-base flex flex-col items-center justify-center gap-4 p-6 text-center">
             <p class="text-16-medium">Unable to render this share.</p>
             <p class="text-14-regular text-text-weaker">Check the console for more details.</p>
-            <pre class="text-12-mono text-left whitespace-pre-wrap break-words w-full max-w-200 bg-background-stronger rounded-md p-4">
+            <pre class="text-12-mono text-start whitespace-pre-wrap break-words w-full max-w-200 bg-background-stronger rounded-md p-4">
               {details}
             </pre>
           </div>
@@ -210,7 +210,7 @@ export default function () {
                       const title = () => (
                         <div class="flex flex-col gap-4">
                           <div class="flex flex-col gap-2 sm:flex-row sm:gap-4 sm:items-center sm:h-8 justify-start self-stretch">
-                            <div class="pl-[2.5px] pr-2 flex items-center gap-1.75 bg-surface-strong shadow-xs-border-base w-fit">
+                            <div class="ps-[2.5px] pe-2 flex items-center gap-1.75 bg-surface-strong shadow-xs-border-base w-fit">
                               <Mark class="shrink-0 w-3 my-0.5" />
                               <div class="text-12-mono text-text-base">v{info().version}</div>
                             </div>
@@ -226,7 +226,7 @@ export default function () {
                               </div>
                             </div>
                           </div>
-                          <div class="text-left text-16-medium text-text-strong">{info().title}</div>
+                          <div class="text-start text-16-medium text-text-strong">{info().title}</div>
                         </div>
                       )
 
@@ -304,7 +304,7 @@ export default function () {
                                 <div class="flex items-start justify-start h-full min-h-0">
                                   <Show when={messages().length > 1}>
                                     <MessageNav
-                                      class="sticky top-0 shrink-0 py-2 pl-4"
+                                      class="sticky top-0 shrink-0 py-2 ps-4"
                                       messages={messages()}
                                       current={activeMessage()}
                                       size="compact"
@@ -327,7 +327,7 @@ export default function () {
                                 </div>
                               </div>
                               <Show when={diffs().length > 0}>
-                                <div class="@container relative grow pt-14 flex-1 min-h-0 border-l border-border-weak-base">
+                                <div class="@container relative grow pt-14 flex-1 min-h-0 border-s border-border-weak-base">
                                   <SessionReview
                                     diffs={diffs()}
                                     diffStyle={diffStyle()}
@@ -350,7 +350,7 @@ export default function () {
                                     </Tabs.Trigger>
                                     <Tabs.Trigger
                                       value="review"
-                                      class="w-1/2 !border-r-0"
+                                      class="w-1/2 !border-e-0"
                                       classes={{ button: "w-full" }}
                                     >
                                       {diffs().length} Files Changed

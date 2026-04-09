@@ -1,0 +1,96 @@
+---
+title: "פיתוח"
+description: "תצוגה מקדימה של שינויים מקומית כדי לעדכן את התיעוד"
+---
+
+<Info>**דרישות מקדימות**: - Node.js גרסה 19 ומעלה - ריפו של תיעוד עם קובץ `docs.json`</Info>
+
+עקבו אחרי השלבים הבאים כדי להתקין ולהריץ את Mintlify במערכת ההפעלה שלכם.
+
+<Steps>
+<Step title="התקנת ה-Mintlify CLI">
+
+```bash
+npm i -g mint
+```
+
+</Step>
+
+<Step title="תצוגה מקדימה מקומית">
+
+נווטו לתיקיית התיעוד שבה ממוקם קובץ ה-`docs.json`, והריצו את הפקודה הבאה:
+
+```bash
+mint dev
+```
+
+תצוגה מקדימה מקומית של התיעוד שלכם תהיה זמינה ב-`http://localhost:3000`.
+
+</Step>
+</Steps>
+
+## פורטים מותאמים אישית
+
+כברירת מחדל, Mintlify משתמש בפורט 3000. ניתן להתאים אישית את הפורט ש-Mintlify רץ עליו באמצעות הדגל `--port`. לדוגמה, כדי להריץ את Mintlify בפורט 3333, השתמשו בפקודה הזו:
+
+```bash
+mint dev --port 3333
+```
+
+אם תנסו להריץ את Mintlify בפורט שכבר בשימוש, הוא ישתמש בפורט הזמין הבא:
+
+```md
+Port 3000 is already in use. Trying 3001 instead.
+```
+
+## גרסאות Mintlify
+
+שימו לב שכל מהדורת CLI משויכת לגרסה ספציפית של Mintlify. אם התצוגה המקדימה המקומית שלכם לא תואמת לגרסת הפרודקשן, עדכנו את ה-CLI:
+
+```bash
+npm mint update
+```
+
+## אימות קישורים
+
+ה-CLI יכול לסייע באימות קישורים בתיעוד שלכם. כדי לזהות קישורים שבורים, השתמשו בפקודה הבאה:
+
+```bash
+mint broken-links
+```
+
+## פריסה
+
+אם הפריסה הצליחה, תראו את ההודעה הבאה:
+
+<Frame>
+  <img
+    src="/images/checks-passed.png"
+    alt="צילום מסך של הודעת אישור פריסה שאומרת 'כל הבדיקות עברו'."
+    style={{ borderRadius: "0.5rem" }}
+  />
+</Frame>
+
+## עיצוב קוד
+
+אנחנו ממליצים להשתמש בהרחבות ב-IDE שלכם כדי לזהות ולעצב MDX. אם אתם משתמשי VSCode, שקלו את [הרחבת MDX ל-VSCode](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx) להדגשת תחביר, ואת [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) לעיצוב קוד.
+
+## פתרון בעיות
+
+<AccordionGroup>
+  <Accordion title='שגיאה: Could not load the "sharp" module using the darwin-arm64 runtime'>
+
+    ייתכן שהבעיה נובעת מגרסה מיושנת של node. נסו את הפעולות הבאות:
+    1. הסירו את הגרסה המותקנת של ה-CLI: `npm remove -g mint`
+    2. שדרגו ל-Node v19 ומעלה.
+    3. התקינו מחדש את ה-CLI: `npm i -g mint`
+
+  </Accordion>
+
+  <Accordion title="בעיה: נתקלתי בשגיאה לא מוכרת">
+
+    פתרון: עברו לתיקיית השורש של המכשיר שלכם ומחקו את התיקייה `~/.mintlify`. לאחר מכן הריצו שוב `mint dev`.
+  </Accordion>
+</AccordionGroup>
+
+סקרנים לדעת מה השתנה בגרסת ה-CLI האחרונה? עיינו ב-[יומן השינויים של ה-CLI](https://www.npmjs.com/package/mintlify?activeTab=versions).

@@ -52,6 +52,11 @@
   }
 }
 
+/* RTL: reverse the indeterminate animation so the fill sweeps right-to-left */
+[dir="rtl"] [data-component="progress"][data-indeterminate] [data-slot="progress-fill"] {
+  animation-direction: reverse;
+}
+
 @keyframes progress-indeterminate {
   from {
     transform: translateX(-100%);

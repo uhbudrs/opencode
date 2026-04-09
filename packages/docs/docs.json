@@ -9,14 +9,35 @@
   },
   "favicon": "/favicon-v3.svg",
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "SDK",
-        "groups": [
+        "language": "en",
+        "tabs": [
           {
-            "group": "Getting started",
-            "pages": ["index", "quickstart", "development"],
-            "openapi": "https://opencode.ai/openapi.json"
+            "tab": "SDK",
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": ["index", "quickstart", "development"],
+                "openapi": "https://opencode.ai/openapi.json"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "he",
+        "dir": "rtl",
+        "tabs": [
+          {
+            "tab": "SDK",
+            "groups": [
+              {
+                "group": "מתחילים",
+                "pages": ["he/index", "he/quickstart", "he/development"],
+                "openapi": "https://opencode.ai/openapi.json"
+              }
+            ]
           }
         ]
       }

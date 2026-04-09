@@ -109,11 +109,28 @@ export interface IconProps extends ComponentProps<"svg"> {
   size?: "small" | "normal" | "medium" | "large"
 }
 
+/*
+ * Icons whose visual meaning depends on reading direction (arrows, chevrons,
+ * carets, "back", "forward", "next", "previous"). These are mirrored via
+ * CSS when the document direction is RTL.
+ */
+const DIRECTIONAL_ICONS = new Set<string>([
+  "arrow-left",
+  "arrow-right",
+  "chevron-left",
+  "chevron-right",
+  "chevron-double-right",
+])
+
 export function Icon(props: IconProps) {
   const [local, others] = splitProps(props, ["name", "size", "class", "classList"])
   const viewBox = () => (local.name === "magnifying-glass" ? "0 0 16 16" : "0 0 20 20")
   return (
-    <div data-component="icon" data-size={local.size || "normal"}>
+    <div
+      data-component="icon"
+      data-size={local.size || "normal"}
+      data-directional={DIRECTIONAL_ICONS.has(local.name) ? "" : undefined}
+    >
       <svg
         data-slot="icon-svg"
         classList={{

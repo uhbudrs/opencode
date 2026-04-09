@@ -130,3 +130,12 @@
     pointer-events: none;
   }
 }
+
+/* RTL: mirror thumb transforms so the "on" position sits on the start side */
+[dir="rtl"] [data-component="switch"] [data-slot="switch-thumb"] {
+  transform: translateX(1px);
+}
+
+[dir="rtl"] [data-component="switch"][data-checked] [data-slot="switch-thumb"] {
+  transform: translateX(-12px);
+}

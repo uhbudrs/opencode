@@ -124,6 +124,46 @@ pre {
 }
 
 /*
+  Force monospace/technical content to render left-to-right even when the
+  document direction is RTL. Code, shell output, diffs, paths, version
+  strings, keybinds, and IDs are inherently LTR — reversing them would
+  scramble syntax and make nested brackets unreadable.
+*/
+[dir="rtl"] code,
+[dir="rtl"] kbd,
+[dir="rtl"] samp,
+[dir="rtl"] pre,
+[dir="rtl"] .text-12-mono,
+[dir="rtl"] .text-14-mono,
+[dir="rtl"] [data-component="diff-changes"],
+[dir="rtl"] [data-component="file"],
+[dir="rtl"] [data-component="diff"],
+[dir="rtl"] [data-component="code"],
+[dir="rtl"] [data-component="keybind"],
+[dir="rtl"] [data-component="shell-submessage"],
+[dir="rtl"] [data-component="diagnostics"],
+[dir="rtl"] [data-component="exa-tool-output"],
+[dir="rtl"] [data-component="tool-output"],
+[dir="rtl"] [data-component="bash-output"],
+[dir="rtl"] [data-component="edit-content"],
+[dir="rtl"] [data-component="edit-trigger"],
+[dir="rtl"] [data-component="write-content"],
+[dir="rtl"] [data-component="write-trigger"],
+[dir="rtl"] [data-component="apply-patch-tool"],
+[dir="rtl"] [data-component="apply-patch-file-diff"],
+[dir="rtl"] [data-component="tool-loaded-file"],
+[dir="rtl"] [data-component="tool-trigger"],
+[dir="rtl"] [data-component="tool-action"],
+[dir="rtl"] [data-component="task-tool-action"],
+[dir="rtl"] [data-component="markdown-code"],
+[dir="rtl"] [data-component="inline-input"],
+[dir="rtl"] [data-component="line-comment"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+/*
   Add the correct font size in all browsers.
 */
 

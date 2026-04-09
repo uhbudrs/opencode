@@ -13,6 +13,7 @@ import { dict as desktopJa } from "./ja"
 import { dict as desktopPl } from "./pl"
 import { dict as desktopRu } from "./ru"
 import { dict as desktopAr } from "./ar"
+import { dict as desktopHe } from "./he"
 import { dict as desktopNo } from "./no"
 import { dict as desktopBr } from "./br"
 import { dict as desktopBs } from "./bs"
@@ -29,6 +30,7 @@ import { dict as appJa } from "../../../app/src/i18n/ja"
 import { dict as appPl } from "../../../app/src/i18n/pl"
 import { dict as appRu } from "../../../app/src/i18n/ru"
 import { dict as appAr } from "../../../app/src/i18n/ar"
+import { dict as appHe } from "../../../app/src/i18n/he"
 import { dict as appNo } from "../../../app/src/i18n/no"
 import { dict as appBr } from "../../../app/src/i18n/br"
 import { dict as appBs } from "../../../app/src/i18n/bs"
@@ -46,6 +48,7 @@ export type Locale =
   | "pl"
   | "ru"
   | "ar"
+  | "he"
   | "no"
   | "br"
   | "bs"
@@ -67,6 +70,7 @@ const LOCALES: readonly Locale[] = [
   "ru",
   "bs",
   "ar",
+  "he",
   "no",
   "br",
 ]
@@ -91,6 +95,7 @@ function detectLocale(): Locale {
     if (language.toLowerCase().startsWith("pl")) return "pl"
     if (language.toLowerCase().startsWith("ru")) return "ru"
     if (language.toLowerCase().startsWith("ar")) return "ar"
+    if (language.toLowerCase().startsWith("he") || language.toLowerCase().startsWith("iw")) return "he"
     if (
       language.toLowerCase().startsWith("no") ||
       language.toLowerCase().startsWith("nb") ||
@@ -150,6 +155,7 @@ function build(locale: Locale): Dictionary {
   if (locale === "pl") return { ...base, ...i18n.flatten(appPl), ...i18n.flatten(desktopPl) }
   if (locale === "ru") return { ...base, ...i18n.flatten(appRu), ...i18n.flatten(desktopRu) }
   if (locale === "ar") return { ...base, ...i18n.flatten(appAr), ...i18n.flatten(desktopAr) }
+  if (locale === "he") return { ...base, ...i18n.flatten(appHe), ...i18n.flatten(desktopHe) }
   if (locale === "no") return { ...base, ...i18n.flatten(appNo), ...i18n.flatten(desktopNo) }
   if (locale === "br") return { ...base, ...i18n.flatten(appBr), ...i18n.flatten(desktopBr) }
   if (locale === "bs") return { ...base, ...i18n.flatten(appBs), ...i18n.flatten(desktopBs) }

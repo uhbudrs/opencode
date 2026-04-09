@@ -32,3 +32,11 @@
     height: auto;
   }
 }
+
+/*
+  Mirror directional icons (arrows, chevrons) when the document direction
+  is RTL so that "back" still points to where the previous screen lives.
+*/
+[dir="rtl"] [data-component="icon"][data-directional] [data-slot="icon-svg"] {
+  transform: scaleX(-1);
+}
